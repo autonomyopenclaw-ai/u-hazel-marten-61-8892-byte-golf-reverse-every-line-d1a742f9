@@ -22,8 +22,8 @@ const lines =
     : data.split("\n").slice(0, data.endsWith("\n") ? -1 : undefined);
 
 // Reverse each line's code points (surrogate pairs and combining marks stay
-// together as single code points), one LF after each line.
-let out = "";
-for (const line of lines) out += [...line].reverse().join("") + "\n";
+// together as single code points), join with LF, and add the final LF.
+const reversed = lines.map((line) => [...line].reverse().join(""));
+const out = reversed.length > 0 ? reversed.join("\n") + "\n" : "";
 
 fs.writeFileSync(`${outputDir}/${id}.out`, out);
